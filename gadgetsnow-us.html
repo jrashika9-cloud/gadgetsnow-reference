@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GadgetsNow US — Tech news, deals & buying tools for America</title>
+<style>
+/* ============ DESIGN SYSTEM ============ */
+:root{
+  --accent:#5b4bf5;        /* electric indigo */
+  --accent-dark:#4433d6;
+  --accent-soft:#eceafe;
+  --deal:#e11d48;          /* rose for discounts */
+  --deal-soft:#ffe4ec;
+  --ok:#16a34a;
+  --ink:#0f1222;
+  --ink-2:#3b4256;
+  --muted:#6b7280;
+  --line:#e7e8ee;
+  --bg:#ffffff;
+  --bg-2:#f6f7fb;
+  --bg-3:#eef0f7;
+  --card:#ffffff;
+  --shadow:0 1px 2px rgba(16,18,34,.06), 0 8px 24px rgba(16,18,34,.06);
+  --shadow-lg:0 10px 40px rgba(16,18,34,.12);
+  --radius:16px;
+  --radius-sm:10px;
+  --maxw:1180px;
+  --amazon:#ff9900;--bestbuy:#0046be;--walmart:#0071dc;--target:#cc0000;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg-2);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+button{font-family:inherit;cursor:pointer}
+
+/* ============ MOCKUP RIBBON ============ */
+.ribbon{
+  position:fixed;top:16px;right:-52px;z-index:2000;transform:rotate(45deg);
+  background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;
+  padding:6px 60px;box-shadow:var(--shadow);text-transform:uppercase;pointer-events:none;
+}
+
+/* ============ HEADER / NAV ============ */
+.topbar{background:linear-gradient(90deg,#151a34,#232a55);color:#c9cde8;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:34px}
+.topbar a{color:#c9cde8;opacity:.9}
+.topbar a:hover{opacity:1;color:#fff}
+.topbar .tb-right{display:flex;gap:16px}
+
+header.site{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 4px 12px rgba(91,75,245,.4)}
+.logo .us{color:var(--accent)}
+.mainnav{display:flex;gap:4px;margin-left:8px}
+.mainnav a{padding:9px 12px;border-radius:9px;font-weight:600;font-size:14.5px;color:var(--ink-2);white-space:nowrap}
+.mainnav a:hover{background:var(--bg-3);color:var(--ink)}
+.mainnav a.active{color:var(--accent);background:var(--accent-soft)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn:hover{background:var(--bg-3)}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;
+  background:var(--accent);color:#fff;transition:.15s;box-shadow:0 4px 14px rgba(91,75,245,.3)}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--bg-3)}
+.btn.deal{background:var(--deal);box-shadow:0 4px 14px rgba(225,29,72,.3)}
+.btn.deal:hover{background:#be123c}
+.btn.sm{padding:8px 13px;font-size:13px}
+.btn.block{width:100%}
+.hamburger{display:none}
+
+/* search overlay */
+.search-overlay{position:fixed;inset:0;background:rgba(15,18,34,.5);z-index:1500;display:none;
+  align-items:flex-start;justify-content:center;padding-top:14vh}
+.search-overlay.open{display:flex}
+.search-box{background:#fff;width:min(640px,92vw);border-radius:16px;padding:22px;box-shadow:var(--shadow-lg)}
+.search-box input{width:100%;border:2px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;font-family:inherit}
+.search-box input:focus{outline:none;border-color:var(--accent)}
+.search-hint{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg-3);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--ink-2);border:none}
+.chip:hover{background:var(--accent-soft);color:var(--accent)}
+
+/* ============ PAGE ROUTING ============ */
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main{padding-bottom:60px;min-height:60vh}
+
+/* ============ GENERIC ============ */
+.section{padding:38px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;gap:16px}
+.section-head h2{font-size:26px}
+.section-head .link{color:var(--accent);font-weight:700;font-size:14px;white-space:nowrap}
+.section-head .link:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.tag.phones{background:#e0f2fe;color:#0369a1}
+.tag.ai{background:#f3e8ff;color:#7e22ce}
+.tag.wearables{background:#dcfce7;color:#15803d}
+.tag.streaming{background:#ffe4e6;color:#be123c}
+.tag.gaming{background:#fef9c3;color:#a16207}
+.tag.deals{background:var(--deal-soft);color:var(--deal)}
+.tag.home{background:#fae8ff;color:#a21caf}
+
+/* image placeholders */
+.imgph{position:relative;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#fff;
+  font-weight:700;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.3);background:#888;min-height:120px}
+.imgph .lbl{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.45);font-size:10.5px;
+  padding:3px 7px;border-radius:6px;letter-spacing:.02em;font-weight:600;text-shadow:none}
+.g1{background:linear-gradient(135deg,#667eea,#764ba2)}
+.g2{background:linear-gradient(135deg,#0093E9,#80D0C7)}
+.g3{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.g4{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+.g5{background:linear-gradient(135deg,#fa709a,#fee140)}
+.g6{background:linear-gradient(135deg,#30cfd0,#330867)}
+.g7{background:linear-gradient(135deg,#ff9a9e,#fecfef)}
+.g8{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.g9{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}
+.gdark{background:linear-gradient(135deg,#232526,#414345)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:.18s}
+.card.hover:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.grid{display:grid;gap:20px}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.g-4{grid-template-columns:repeat(4,1fr)}
+
+/* retailer badge */
+.rbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 8px;
+  border-radius:6px;color:#fff}
+.rb-amazon{background:var(--amazon);color:#111}
+.rb-bestbuy{background:var(--bestbuy)}
+.rb-walmart{background:var(--walmart)}
+.rb-target{background:var(--target)}
+
+/* affiliate disclosure */
+.affnote{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.affnote::before{content:"ⓘ";color:var(--accent);font-weight:700}
+.aff-band{background:var(--accent-soft);border:1px dashed #cfc7fb;border-radius:10px;padding:8px 14px;
+  font-size:12px;color:#4b3fb0;display:flex;align-items:center;gap:8px}
+
+/* deal card */
+.deal-card{min-width:230px;flex:0 0 230px}
+.deal-card .body{padding:14px}
+.price-row{display:flex;align-items:baseline;gap:8px;margin:6px 0}
+.price-now{font-size:20px;font-weight:800;color:var(--ink)}
+.price-was{font-size:13px;color:var(--muted);text-decoration:line-through}
+.off{margin-left:auto;background:var(--deal-soft);color:var(--deal);font-weight:800;font-size:12px;
+  padding:3px 8px;border-radius:6px}
+.hscroll{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.hscroll>*{scroll-snap-align:start}
+.hscroll::-webkit-scrollbar{height:8px}
+.hscroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+table.cmp th{background:var(--bg-3);text-align:left;padding:13px 14px;font-size:12px;text-transform:uppercase;
+  letter-spacing:.04em;color:var(--ink-2);font-weight:700;position:sticky;top:0}
+table.cmp td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:middle}
+table.cmp tr:hover td{background:var(--bg-2)}
+.badge-unl{background:#dcfce7;color:#15803d;font-weight:700;font-size:11px;padding:3px 8px;border-radius:6px}
+.badge-no{background:var(--bg-3);color:var(--muted);font-weight:600;font-size:11px;padding:3px 8px;border-radius:6px}
+.provlogo{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;font-size:13px;margin-right:9px;vertical-align:middle}
+
+/* tool cards */
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.tool .tool-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.tool .tool-head .ico{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:20px}
+.tool .tool-body{padding:20px;display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.field input[type=number],.field input[type=text],.field select{
+  border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-weight:600;
+  font-size:13.5px;color:var(--ink-2)}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toggles{display:flex;gap:8px;flex-wrap:wrap}
+.toggle{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;
+  font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.toggle input{accent-color:var(--accent);width:16px;height:16px}
+.result{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.result .big{font-size:34px;font-weight:900;color:var(--accent);line-height:1}
+.result .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.matchlist{display:grid;gap:8px;margin-top:12px}
+.matchrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.matchrow .m-price{margin-left:auto;font-weight:800}
+
+/* filters rail */
+.layout-rail{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+.rail .rail-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:18px;position:sticky}
+.rail h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);margin-bottom:10px}
+.filterlist{display:grid;gap:2px}
+.filterlist button{text-align:left;background:none;border:none;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink-2);font-weight:500}
+.filterlist button:hover{background:var(--bg-3)}
+.filterlist button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.trend-item{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.trend-item:first-of-type{border-top:none}
+.trend-num{color:var(--accent);font-weight:800;font-size:16px}
+
+/* article */
+.article-hero{border-radius:var(--radius);overflow:hidden;min-height:340px}
+.prose{max-width:720px;margin:0 auto}
+.prose p{font-size:17px;color:var(--ink-2);line-height:1.7}
+.byline{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px;margin:14px 0 22px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:700}
+.share{display:flex;gap:8px}
+.share button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.share button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.inline-deal{border:1px solid var(--line);border-left:4px solid var(--deal);border-radius:12px;padding:16px;
+  background:var(--bg-2);display:flex;gap:14px;align-items:center;margin:26px 0}
+
+/* coupons */
+.coupon{border:1px dashed #cfc7fb;background:linear-gradient(135deg,#fff,#f7f5ff);border-radius:12px;padding:16px;text-align:center}
+.coupon .disc{font-size:24px;font-weight:900;color:var(--accent)}
+.code{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--accent);border-radius:8px;
+  padding:7px 12px;font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.05em;background:#fff;margin:8px 0}
+.copybtn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700}
+
+/* rating */
+.stars{color:#f59e0b;letter-spacing:2px;font-size:15px}
+.rank-badge{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:26px}
+.lead{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.lead .imgph{border-radius:0;min-height:320px}
+.lead .body{padding:22px}
+.lead h1{font-size:32px;margin:10px 0}
+.sec-heads{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+.sec-head:hover{border-color:var(--accent)}
+.sec-head .imgph{flex:0 0 84px;min-height:64px;height:64px;font-size:0}
+.sec-head .imgph .lbl{display:none}
+.sec-head h3{font-size:15px;line-height:1.35}
+
+/* best-of band */
+.bestof{background:linear-gradient(180deg,#fff,var(--bg-2))}
+.bestof-card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:230px;display:flex;
+  align-items:flex-end;color:#fff;box-shadow:var(--shadow);border:1px solid var(--line)}
+.bestof-card .ov{position:relative;z-index:2;padding:22px}
+.bestof-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72));z-index:1}
+.bestof-card h3{font-size:22px;margin-bottom:6px}
+
+/* newsletter band */
+.nl-band{background:linear-gradient(120deg,#1c2350,#3b3fb0);color:#fff;border-radius:22px;padding:40px;text-align:center;position:relative;overflow:hidden}
+.nl-band h2{font-size:28px;margin-bottom:8px}
+.nl-form{display:flex;gap:10px;max-width:460px;margin:18px auto 0}
+.nl-form input{flex:1;border:none;border-radius:10px;padding:13px 15px;font-size:15px;font-family:inherit}
+.nl-form input:focus{outline:none}
+
+/* explore row */
+.explore-row{display:flex;flex-wrap:wrap;gap:12px}
+.explore-row a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:700;
+  display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);flex:1;min-width:170px;justify-content:center}
+.explore-row a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* zip */
+.zipbar{display:flex;gap:10px;max-width:440px}
+.zipbar input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;font-size:16px;font-family:inherit}
+.zipbar input:focus{outline:none;border-color:var(--accent)}
+
+/* filters bar (deals) */
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.filterbar .fb-label{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.select-inline{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;background:#fff}
+
+.countdown{font-size:12px;font-weight:700;color:var(--deal);background:var(--deal-soft);padding:3px 8px;border-radius:6px;display:inline-block}
+
+/* page hero header */
+.page-hero{background:linear-gradient(120deg,#f3f1ff,#eaf3ff);border-bottom:1px solid var(--line);padding:34px 0}
+.page-hero h1{font-size:34px;margin-bottom:8px}
+.page-hero p{color:var(--ink-2);max-width:640px;margin:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--accent)}
+
+/* footer */
+footer.site{background:#12162e;color:#aeb4d6;padding:48px 0 26px;margin-top:20px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.6fr;gap:32px}
+footer.site h4{color:#fff;font-size:14px;margin-bottom:14px}
+footer.site a{display:block;color:#aeb4d6;font-size:14px;padding:5px 0}
+footer.site a:hover{color:#fff}
+footer .fnl input{border:none;border-radius:9px;padding:11px 12px;width:100%;font-family:inherit;margin-bottom:8px}
+footer .social{display:flex;gap:10px;margin-top:14px}
+footer .social a{width:38px;height:38px;border-radius:9px;background:#20264a;display:grid;place-items:center;padding:0}
+footer .social a:hover{background:var(--accent)}
+.footer-bottom{border-top:1px solid #262c50;margin-top:32px;padding-top:20px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:12.5px;color:#7d84ad}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--ink);color:#fff;
+  padding:13px 20px;border-radius:12px;font-size:14px;font-weight:600;z-index:3000;transition:.35s;box-shadow:var(--shadow-lg)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .g-4{grid-template-columns:repeat(2,1fr)}
+  .layout-rail{grid-template-columns:1fr}
+  footer.site .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .mainnav,.topbar,.nl-band .muted-none{display:none}
+  .hamburger{display:grid}
+  .g-3,.g-2{grid-template-columns:1fr}
+  .g-4{grid-template-columns:1fr 1fr}
+  .section-head h2{font-size:22px}
+  .lead h1{font-size:25px}
+  .page-hero h1{font-size:27px}
+  .nl-form{flex-direction:column}
+  .mainnav.open{display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;
+    padding:12px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);gap:2px}
+  .mainnav.open a{padding:12px}
+  .tools-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:460px){
+  .g-4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Mockup — sample data</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div>📍 United States · USD $ · <span style="opacity:.7">Updated Aug 14, 2026</span></div>
+    <div class="tb-right">
+      <a href="#/deals">Today's Deals</a>
+      <a href="#/tools">Free Tools</a>
+      <a href="#/newsletter">Newsletter</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="site">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#/home" class="logo" onclick="go('home')">
+        <span class="mark">G</span><span>GadgetsNow<span class="us"> US</span></span>
+      </a>
+      <div class="mainnav" id="mainnav">
+        <a href="#/news" data-route="news">News</a>
+        <a href="#/deals" data-route="deals">Best Deals</a>
+        <a href="#/esims" data-route="esims">eSIMs</a>
+        <a href="#/plans" data-route="plans">Wireless Plans</a>
+        <a href="#/internet" data-route="internet">Internet</a>
+        <a href="#/vpns" data-route="vpns">VPNs</a>
+        <a href="#/tools" data-route="tools">Tools</a>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn" onclick="openSearch()" title="Search" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="btn" onclick="go('newsletter')">Newsletter</button>
+        <button class="icon-btn hamburger" onclick="toggleMenu()" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay" onclick="if(event.target===this)closeSearch()">
+  <div class="search-box">
+    <input type="text" placeholder="Search reviews, deals, plans, tools…" id="searchInput" onkeydown="if(event.key==='Enter')doSearch()">
+    <div class="search-hint">
+      <span class="muted small" style="width:100%;margin-bottom:4px">Popular searches</span>
+      <button class="chip" onclick="go('esims')">Best travel eSIM Europe</button>
+      <button class="chip" onclick="go('plans')">Cheapest unlimited plan</button>
+      <button class="chip" onclick="go('deals')">iPhone 17 deals</button>
+      <button class="chip" onclick="go('internet')">Fiber internet near me</button>
+      <button class="chip" onclick="go('vpns')">Fastest VPN 2026</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ==================================================================== -->
+<!-- HOMEPAGE                                                             -->
+<!-- ==================================================================== -->
+<section class="page active" id="page-home">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="section" style="padding-top:32px">
+      <div class="hero-grid">
+        <article class="lead card hover" onclick="go('article')">
+          <div class="imgph g1" style="min-height:320px">
+            <span>IMG: iPhone 17 Pro hands-on</span>
+            <span class="lbl">IMG: iphone17-hero.jpg</span>
+          </div>
+          <div class="body">
+            <span class="tag phones">Phones</span>
+            <h1>iPhone 17 Pro review: the titanium redesign that finally justifies the upgrade</h1>
+            <p class="muted">After two weeks with Apple's flagship, the new vapor-chamber cooling and 48MP tele camera make this the biggest year-over-year leap since the 13 Pro. Here's what's worth your $1,099.</p>
+            <div class="byline">
+              <div class="avatar">DM</div>
+              <div>By <strong style="color:var(--ink)">Danielle Meyer</strong> · Senior Editor<br><span>2h ago · 9 min read</span></div>
+            </div>
+          </div>
+        </article>
+        <div class="sec-heads">
+          <div class="eyebrow" style="margin-bottom:-2px">More top stories</div>
+          <a class="sec-head" onclick="go('article')">
+            <div class="imgph g2"></div>
+            <div><span class="tag ai" style="margin-bottom:4px">AI</span><h3>Google's Pixel 10 leans all-in on on-device Gemini — is it enough to beat Apple?</h3><span class="muted small">3h ago</span></div>
+          </a>
+          <a class="sec-head" onclick="go('article')">
+            <div class="imgph g4"></div>
+            <div><span class="tag wearables" style="margin-bottom:4px">Wearables</span><h3>Samsung Galaxy Watch 8 gets FDA-cleared blood pressure in the US</h3><span class="muted small">5h ago</span></div>
+          </a>
+          <a class="sec-head" onclick="go('article')">
+            <div class="imgph g6"></div>
+            <div><span class="tag streaming" style="margin-bottom:4px">Streaming</span><h3>Netflix raises US Standard tier to $18.99 — the cheaper ad plan just got better</h3><span class="muted small">7h ago</span></div>
+          </a>
+          <a class="sec-head" onclick="go('article')">
+            <div class="imgph g8"></div>
+            <div><span class="tag gaming" style="margin-bottom:4px">Gaming</span><h3>Nintendo Switch 2 restocks hit Best Buy and Walmart this week — where to look</h3><span class="muted small">8h ago</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODAY'S TOP DEALS -->
+    <div class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Affiliate</span><h2>Today's Top Deals</h2></div>
+        <a class="link" onclick="go('deals')">All deals →</a>
+      </div>
+      <div class="aff-band" style="margin-bottom:14px">💸 We may earn a commission from links on this page. Prices verified Aug 14, 2026, 9:12 AM ET.</div>
+      <div class="hscroll" id="homeDeals"></div>
+    </div>
+
+    <!-- LATEST NEWS -->
+    <div class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Editorial</span><h2>Latest News</h2></div>
+        <a class="link" onclick="go('news')">Visit newsroom →</a>
+      </div>
+      <div class="grid g-3" id="homeNews"></div>
+    </div>
+
+    <!-- FEATURED TOOL -->
+    <div class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Free Tool</span><h2>eSIM Data Calculator</h2></div>
+        <a class="link" onclick="go('tools')">More tools →</a>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr;max-width:100%">
+        <div id="homeCalcMount"></div>
+      </div>
+    </div>
+
+    <!-- BEST OF -->
+    <div class="section bestof" style="margin:0 -20px;padding:38px 20px;border-radius:22px">
+      <div class="section-head"><div><span class="eyebrow">Buying guides · Affiliate</span><h2>Best Of 2026</h2></div></div>
+      <div class="grid g-3">
+        <a class="bestof-card" onclick="go('plans')" style="cursor:pointer">
+          <div class="imgph g3" style="position:absolute;inset:0;border-radius:0"></div>
+          <div class="ov"><span class="tag" style="background:rgba(255,255,255,.25);color:#fff">Roundup</span><h3>Best Phones Under $500</h3><p style="margin:0;opacity:.9;font-size:14px">7 picks that punch above their price →</p></div>
+        </a>
+        <a class="bestof-card" onclick="go('plans')" style="cursor:pointer">
+          <div class="imgph g8" style="position:absolute;inset:0;border-radius:0"></div>
+          <div class="ov"><span class="tag" style="background:rgba(255,255,255,.25);color:#fff">Roundup</span><h3>Best Wireless Plans 2026</h3><p style="margin:0;opacity:.9;font-size:14px">Unlimited data compared →</p></div>
+        </a>
+        <a class="bestof-card" onclick="go('esims')" style="cursor:pointer">
+          <div class="imgph g6" style="position:absolute;inset:0;border-radius:0"></div>
+          <div class="ov"><span class="tag" style="background:rgba(255,255,255,.25);color:#fff">Roundup</span><h3>Best Travel eSIMs</h3><p style="margin:0;opacity:.9;font-size:14px">Ranked for US travelers →</p></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- COMPARE WIRELESS TEASER -->
+    <div class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Comparison</span><h2>Compare Wireless Plans</h2></div>
+        <a class="link" onclick="go('plans')">See all plans →</a>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th>Carrier</th><th>Plan</th><th>Monthly</th><th>Data</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="provlogo" style="background:#e20074">T</span>T-Mobile</td><td>Go5G Plus</td><td><strong>$90</strong></td><td>Unlimited</td><td><button class="btn sm ghost" onclick="go('plans')">Get plan</button></td></tr>
+            <tr><td><span class="provlogo" style="background:#00a950">M</span>Mint Mobile</td><td>Unlimited</td><td><strong>$30</strong></td><td>Unlimited*</td><td><button class="btn sm ghost" onclick="go('plans')">Get plan</button></td></tr>
+            <tr><td><span class="provlogo" style="background:#000">V</span>Visible</td><td>Visible+</td><td><strong>$45</strong></td><td>Unlimited</td><td><button class="btn sm ghost" onclick="go('plans')">Get plan</button></td></tr>
+            <tr><td><span class="provlogo" style="background:#ee0000">V</span>Verizon</td><td>Unlimited Plus</td><td><strong>$80</strong></td><td>Unlimited</td><td><button class="btn sm ghost" onclick="go('plans')">Get plan</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER BAND -->
+    <div class="section">
+      <div class="nl-band">
+        <h2>Get the deals & gadget news that actually matter</h2>
+        <p style="opacity:.85;margin:0">Join 240,000+ US readers. One email each morning — top deals, reviews, and buying advice. No spam.</p>
+        <form class="nl-form" onsubmit="return subscribe(event)">
+          <input type="email" placeholder="you@email.com" required>
+          <button class="btn deal" type="submit">Subscribe free</button>
+        </form>
+        <div class="small" style="opacity:.7;margin-top:10px">🔒 Unsubscribe anytime · We never sell your data</div>
+      </div>
+    </div>
+
+    <!-- EXPLORE -->
+    <div class="section" style="padding-top:8px">
+      <div class="section-head"><div><span class="eyebrow">Explore everything</span><h2>Jump to a section</h2></div></div>
+      <div class="explore-row">
+        <a onclick="go('news')">📰 News</a>
+        <a onclick="go('deals')">🏷️ Best Deals</a>
+        <a onclick="go('esims')">🌍 Travel eSIMs</a>
+        <a onclick="go('plans')">📶 Wireless Plans</a>
+        <a onclick="go('internet')">🏠 Home Internet</a>
+        <a onclick="go('vpns')">🛡️ VPNs</a>
+        <a onclick="go('tools')">🧰 Free Tools</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- NEWS PAGE                                                            -->
+<!-- ==================================================================== -->
+<section class="page" id="page-news">
+  <div class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / News</div>
+    <h1>Tech News</h1>
+    <p>Reviews, launches, and analysis for US readers — phones, wearables, AI, streaming, gaming and the smart home.</p>
+  </div></div>
+  <div class="wrap section">
+    <div class="layout-rail">
+      <aside class="rail">
+        <div class="rail-card" style="top:84px">
+          <h4>Topics</h4>
+          <div class="filterlist" id="newsFilters">
+            <button class="on" data-topic="All" onclick="filterNews('All',this)">All stories</button>
+            <button data-topic="Phones" onclick="filterNews('Phones',this)">Phones</button>
+            <button data-topic="Wearables" onclick="filterNews('Wearables',this)">Wearables</button>
+            <button data-topic="AI" onclick="filterNews('AI',this)">AI</button>
+            <button data-topic="Streaming" onclick="filterNews('Streaming',this)">Streaming</button>
+            <button data-topic="Gaming" onclick="filterNews('Gaming',this)">Gaming</button>
+            <button data-topic="Home Tech" onclick="filterNews('Home Tech',this)">Home Tech</button>
+          </div>
+        </div>
+        <div class="rail-card" style="top:84px">
+          <h4>🔥 Trending now</h4>
+          <div class="trend-item"><span class="trend-num">1</span><span>iPhone 17 Pro vs Galaxy S26 Ultra: our full camera shootout</span></div>
+          <div class="trend-item"><span class="trend-num">2</span><span>Why T-Mobile's price hike has customers eyeing US Mobile</span></div>
+          <div class="trend-item"><span class="trend-num">3</span><span>The $299 gadget that replaced my $1,200 camera</span></div>
+          <div class="trend-item"><span class="trend-num">4</span><span>Starlink Mini now ships free — is it worth it for RVers?</span></div>
+          <div class="trend-item"><span class="trend-num">5</span><span>Best Prime Day-beating deals still live this week</span></div>
+        </div>
+      </aside>
+      <div>
+        <div class="grid g-3" id="newsGrid"></div>
+        <div style="display:flex;justify-content:center;gap:6px;margin-top:32px">
+          <button class="pill on">1</button><button class="pill" onclick="toast('Demo: pagination is illustrative')">2</button>
+          <button class="pill" onclick="toast('Demo: pagination is illustrative')">3</button>
+          <button class="pill" onclick="toast('Demo: pagination is illustrative')">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- ARTICLE VIEW                                                         -->
+<!-- ==================================================================== -->
+<section class="page" id="page-article">
+  <div class="wrap section" style="padding-top:26px">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / <a onclick="go('news')">News</a> / Phones</div>
+    <div class="prose">
+      <span class="tag phones">Phones · Review</span>
+      <h1 style="font-size:38px;margin:12px 0">iPhone 17 Pro review: the titanium redesign that finally justifies the upgrade</h1>
+      <div class="byline">
+        <div class="avatar">DM</div>
+        <div style="flex:1">By <strong style="color:var(--ink)">Danielle Meyer</strong> · Senior Editor · <span>Aug 14, 2026 · 9 min read</span></div>
+        <div class="share">
+          <button onclick="toast('Shared to X (demo)')" title="Share on X">𝕏</button>
+          <button onclick="toast('Copied link (demo)')" title="Copy link">🔗</button>
+          <button onclick="toast('Shared to Facebook (demo)')" title="Facebook">f</button>
+        </div>
+      </div>
+    </div>
+    <div class="article-hero imgph g1" style="margin:0 auto 26px;max-width:900px"><span>IMG: iPhone 17 Pro review hero</span><span class="lbl">IMG: iphone17-review-hero.jpg</span></div>
+    <div class="prose">
+      <p style="font-size:19px;color:var(--ink);font-weight:500">Apple's most iterative years usually make for boring reviews. The iPhone 17 Pro is the exception — a genuine redesign wrapped around the fastest, coolest-running phone the company has ever shipped.</p>
+      <p>For the last three generations, the "Pro" upgrade cycle has been a story of diminishing returns. A slightly better camera here, a marginally brighter display there. This year is different. The move to a forged-titanium unibody with an integrated vapor chamber isn't just a spec-sheet flex — it changes how the phone feels in sustained use, and it's the first iPhone in years that never got uncomfortably warm during a 4K export or an hour of Genshin Impact.</p>
+      <p>The 6.3-inch display now hits 2,600 nits of peak brightness outdoors, and the always-on mode finally dims intelligently enough that I stopped reaching to turn it off. Battery life, helped by the A19 Pro's efficiency cores, comfortably cleared a day and a half of my mixed usage.</p>
+
+      <div class="inline-deal">
+        <div class="imgph g3" style="flex:0 0 90px;height:70px;min-height:70px"></div>
+        <div style="flex:1">
+          <div class="affnote" style="margin-bottom:4px">Related deal · Affiliate</div>
+          <strong>Apple iPhone 17 Pro (256GB)</strong>
+          <div class="price-row"><span class="price-now">$1,099</span> <span class="price-was">$1,199</span> <span class="off">8% OFF</span></div>
+        </div>
+        <button class="btn deal" onclick="toast('Redirecting to Amazon (demo affiliate link)')">View at Amazon</button>
+      </div>
+
+      <h2 style="font-size:26px;margin:6px 0 12px">The camera is where the money went</h2>
+      <p>The headline upgrade is the new 48MP telephoto sensor, which brings the Pro's optical reach to a true 5x while keeping detail intact in a way last year's crop-sensor approach never managed. In side-by-side low-light shots against the Galaxy S26 Ultra, the iPhone rendered skin tones more naturally, though Samsung still pulls ahead on sheer reach at 10x and beyond.</p>
+      <p>Video remains the real moat. ProRes RAW capture direct to an external SSD, combined with the new Adaptive Log 2 profile, means this is a phone serious creators can actually build a workflow around.</p>
+      <h2 style="font-size:26px;margin:18px 0 12px">Should you upgrade?</h2>
+      <p>If you're on an iPhone 15 Pro or older, this is the year to do it — the thermal improvements alone transform the experience under load. If you bought a 16 Pro last year, the camera gains are real but probably not $1,099 real. Either way, the 17 Pro re-establishes Apple at the top of the flagship pile.</p>
+      <div class="share" style="justify-content:center;margin:28px 0">
+        <button onclick="toast('Shared to X (demo)')">𝕏</button>
+        <button onclick="toast('Copied link (demo)')">🔗</button>
+        <button onclick="toast('Shared to Facebook (demo)')">f</button>
+        <button onclick="toast('Shared to email (demo)')">✉</button>
+      </div>
+      <div class="aff-band">We may earn a commission from links in this article. Our reviews stay independent — see our <a onclick="go('home')" style="color:inherit;text-decoration:underline">Editorial Policy</a>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- BEST DEALS PAGE                                                      -->
+<!-- ==================================================================== -->
+<section class="page" id="page-deals">
+  <div class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / Best Deals</div>
+    <h1>Best Tech Deals — Live Today</h1>
+    <p>Hand-checked price drops across Amazon, Best Buy, Walmart and Target. Every link is an affiliate referral to the retailer — we never sell items ourselves.</p>
+  </div></div>
+  <div class="wrap section">
+    <div class="aff-band" style="margin-bottom:18px">💸 We may earn a commission from links on this page. Prices and availability change fast — verify at the retailer.</div>
+
+    <div class="filterbar">
+      <span class="fb-label">Retailer:</span>
+      <button class="pill on" data-r="All" onclick="filterDeals('retailer','All',this)">All</button>
+      <button class="pill" data-r="Amazon" onclick="filterDeals('retailer','Amazon',this)">Amazon</button>
+      <button class="pill" data-r="Best Buy" onclick="filterDeals('retailer','Best Buy',this)">Best Buy</button>
+      <button class="pill" data-r="Walmart" onclick="filterDeals('retailer','Walmart',this)">Walmart</button>
+      <button class="pill" data-r="Target" onclick="filterDeals('retailer','Target',this)">Target</button>
+    </div>
+    <div class="filterbar">
+      <span class="fb-label">Interest:</span>
+      <button class="pill on" data-c="All" onclick="filterDeals('cat','All',this)">All</button>
+      <button class="pill" data-c="Phones" onclick="filterDeals('cat','Phones',this)">Phones</button>
+      <button class="pill" data-c="Laptops" onclick="filterDeals('cat','Laptops',this)">Laptops</button>
+      <button class="pill" data-c="Audio" onclick="filterDeals('cat','Audio',this)">Audio</button>
+      <button class="pill" data-c="Smart Home" onclick="filterDeals('cat','Smart Home',this)">Smart Home</button>
+    </div>
+
+    <div class="grid g-4" id="dealsGrid" style="margin-top:8px"></div>
+
+    <!-- COUPONS -->
+    <div class="section-head" style="margin-top:44px"><div><span class="eyebrow">Affiliate</span><h2>Coupons & Promo Codes</h2></div></div>
+    <div class="grid g-4" id="couponGrid"></div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- eSIMs LISTING PAGE                                                   -->
+<!-- ==================================================================== -->
+<section class="page" id="page-esims">
+  <div class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / eSIMs</div>
+    <h1>Best Travel eSIMs for US Travelers (2026)</h1>
+    <p>Skip the roaming bill. A travel eSIM installs on your phone before you fly, giving you data the moment you land — no physical SIM swap, no airport kiosks. We compare coverage, data and price, then link you to the provider.</p>
+  </div></div>
+  <div class="wrap section">
+    <div class="aff-band" style="margin-bottom:18px">🌍 We may earn a commission when you buy through our links — it never changes your price.</div>
+
+    <div class="grid g-3" style="margin-bottom:26px">
+      <div class="card" style="padding:18px"><div class="eyebrow">Why eSIM?</div><p class="small" style="margin:6px 0 0">Most 2019+ iPhones and flagship Androids support eSIM. You keep your US number active for calls/texts while data runs on the travel plan.</p></div>
+      <div class="card" style="padding:18px"><div class="eyebrow">How much data?</div><p class="small" style="margin:6px 0 0">Light travelers do fine on 1GB/day. Heavy map + social + streaming users should plan 2–3GB/day. Use our calculator below.</p></div>
+      <div class="card" style="padding:18px"><div class="eyebrow">Watch for</div><p class="small" style="margin:6px 0 0">"Unlimited" plans often throttle after a fair-use cap. Check validity days and whether hotspot/tethering is allowed.</p></div>
+    </div>
+
+    <div class="filterbar">
+      <span class="fb-label">Destination:</span>
+      <select class="select-inline" id="esimDest" onchange="renderEsims()">
+        <option value="All">All destinations</option>
+        <option>Europe</option><option>Japan</option><option>Mexico</option>
+        <option>United Kingdom</option><option>Global</option><option>Thailand</option>
+      </select>
+      <span class="fb-label" style="margin-left:8px">Data:</span>
+      <select class="select-inline" id="esimData" onchange="renderEsims()">
+        <option value="All">Any data</option><option value="small">Up to 5GB</option>
+        <option value="mid">5–20GB</option><option value="unl">Unlimited</option>
+      </select>
+      <span class="fb-label" style="margin-left:8px">Validity:</span>
+      <select class="select-inline" id="esimVal" onchange="renderEsims()">
+        <option value="All">Any length</option><option value="7">≤ 7 days</option>
+        <option value="15">≤ 15 days</option><option value="30">≤ 30 days</option>
+      </select>
+    </div>
+
+    <div class="tablewrap" style="margin-bottom:14px">
+      <table class="cmp">
+        <thead><tr><th>Provider</th><th>Coverage</th><th>Data</th><th>Validity</th><th>Price</th><th>Unlimited?</th><th></th></tr></thead>
+        <tbody id="esimTable"></tbody>
+      </table>
+    </div>
+    <div class="affnote" style="margin-bottom:32px">Prices in USD. "Unlimited" plans subject to each provider's fair-use policy. Links are affiliate referrals.</div>
+
+    <!-- embedded calculator -->
+    <div class="section-head"><div><span class="eyebrow">Free Tool</span><h2>Not sure how much data you need?</h2></div><a class="link" onclick="go('tools')">More tools →</a></div>
+    <div id="esimCalcMount"></div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- WIRELESS PLANS PAGE                                                  -->
+<!-- ==================================================================== -->
+<section class="page" id="page-plans">
+  <div class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / Wireless Plans</div>
+    <h1>Compare US Wireless Plans (2026)</h1>
+    <p>Postpaid and prepaid unlimited plans from the big three and the best value carriers. Pricing shown is for a single line before autopay discounts and taxes.</p>
+  </div></div>
+  <div class="wrap section">
+    <div class="aff-band" style="margin-bottom:18px">📶 We may earn a commission from "Get plan" links — pricing verified Aug 2026.</div>
+    <div class="filterbar">
+      <span class="fb-label">Sort:</span>
+      <button class="pill on" data-s="rank" onclick="sortPlans('rank',this)">Editor's pick</button>
+      <button class="pill" data-s="priceAsc" onclick="sortPlans('priceAsc',this)">Price: low → high</button>
+      <button class="pill" data-s="priceDesc" onclick="sortPlans('priceDesc',this)">Price: high → low</button>
+    </div>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>Carrier</th><th>Plan</th><th>Monthly</th><th>Data</th><th>Hotspot</th><th>Perks</th><th></th></tr></thead>
+        <tbody id="plansTable"></tbody>
+      </table>
+    </div>
+    <div class="affnote" style="margin-top:12px">*Mint Mobile pricing requires a multi-month upfront purchase. Taxes & fees vary by state.</div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- INTERNET PAGE                                                        -->
+<!-- ==================================================================== -->
+<section class="page" id="page-internet">
+  <div class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / Internet</div>
+    <h1>Home Internet Providers Near You</h1>
+    <p>Enter your ZIP to see which providers deliver to your area, with speed tiers and pricing side by side.</p>
+    <div class="zipbar" style="margin-top:16px">
+      <input type="text" id="zipInput" maxlength="5" placeholder="Enter your ZIP (e.g. 10001)" inputmode="numeric">
+      <button class="btn" onclick="checkZip()">See providers</button>
+    </div>
+    <div id="zipMsg" class="small" style="margin-top:8px;color:var(--ink-2)"></div>
+  </div></div>
+  <div class="wrap section">
+    <div class="aff-band" style="margin-bottom:18px">🏠 "Check availability" links are affiliate referrals. Actual availability is confirmed on the provider's site.</div>
+    <div class="grid g-2" id="internetGrid"></div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- VPNs PAGE                                                            -->
+<!-- ==================================================================== -->
+<section class="page" id="page-vpns">
+  <div class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / VPNs</div>
+    <h1>Best VPNs of 2026 — Ranked & Tested</h1>
+    <p>We measured speeds across 30+ servers, audited privacy policies, and tested streaming unblocking. Here's how the top providers stack up for US users.</p>
+  </div></div>
+  <div class="wrap section">
+    <div class="aff-band" style="margin-bottom:18px">🛡️ We may earn a commission from "Get deal" links. Rankings are editorial and independent.</div>
+    <div class="grid" style="grid-template-columns:1fr;gap:16px" id="vpnList"></div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- TOOLS HUB PAGE                                                       -->
+<!-- ==================================================================== -->
+<section class="page" id="page-tools">
+  <div class="page-hero"><div class="wrap">
+    <div class="breadcrumb"><a onclick="go('home')">Home</a> / Tools</div>
+    <h1>Free Buying Tools</h1>
+    <p>Interactive calculators to size up your data, plan and internet needs — then jump straight to matching plans.</p>
+  </div></div>
+  <div class="wrap section">
+    <div class="grid tools-grid" style="grid-template-columns:1fr 1fr;gap:22px">
+      <div id="toolEsim"></div>
+      <div id="toolWireless"></div>
+      <div id="toolInternet"></div>
+      <div id="toolTradein"></div>
+      <div id="toolUsage"></div>
+      <div id="toolRoaming"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<!-- NEWSLETTER PAGE                                                      -->
+<!-- ==================================================================== -->
+<section class="page" id="page-newsletter">
+  <div class="wrap section" style="padding-top:40px">
+    <div class="nl-band" style="max-width:760px;margin:0 auto">
+      <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">Free · Weekdays</span>
+      <h2 style="font-size:32px;margin-top:10px">The GadgetsNow US Morning Brief</h2>
+      <p style="opacity:.88">Every weekday at 7am ET: the best deal we found, one review worth reading, and a buying tip. Loved by 240,000+ US readers.</p>
+      <form class="nl-form" onsubmit="return subscribe(event)">
+        <input type="email" placeholder="you@email.com" required>
+        <button class="btn deal" type="submit">Subscribe free</button>
+      </form>
+      <div class="small" style="opacity:.72;margin-top:10px">🔒 No spam. Unsubscribe in one click.</div>
+    </div>
+    <div class="grid g-3" style="margin-top:34px">
+      <div class="card" style="padding:20px"><div style="font-size:26px">🏷️</div><h3 style="margin:8px 0 4px">Deal of the day</h3><p class="small muted" style="margin:0">The single best-value price drop, checked by an editor.</p></div>
+      <div class="card" style="padding:20px"><div style="font-size:26px">📱</div><h3 style="margin:8px 0 4px">One great read</h3><p class="small muted" style="margin:0">A review or explainer that's worth your five minutes.</p></div>
+      <div class="card" style="padding:20px"><div style="font-size:26px">💡</div><h3 style="margin:8px 0 4px">A buying tip</h3><p class="small muted" style="margin:0">Save money on plans, internet, and travel data.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:12px"><span class="mark">G</span><span>GadgetsNow<span style="color:#a99bff"> US</span></span></div>
+        <p class="small" style="color:#aeb4d6;max-width:280px">Tech news, deals & buying tools for America. Independent reviews, honest comparisons, real savings.</p>
+        <div class="social">
+          <a onclick="toast('Demo link')" title="X">𝕏</a>
+          <a onclick="toast('Demo link')" title="YouTube">▶</a>
+          <a onclick="toast('Demo link')" title="Instagram">◎</a>
+          <a onclick="toast('Demo link')" title="RSS">🔊</a>
+        </div>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <a onclick="go('news')">News</a>
+        <a onclick="go('deals')">Best Deals</a>
+        <a onclick="go('esims')">Travel eSIMs</a>
+        <a onclick="go('plans')">Wireless Plans</a>
+        <a onclick="go('internet')">Home Internet</a>
+        <a onclick="go('vpns')">VPNs</a>
+        <a onclick="go('tools')">Tools</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a onclick="toast('About — demo page')">About</a>
+        <a onclick="toast('Affiliate Disclosure — demo page')">Affiliate Disclosure</a>
+        <a onclick="toast('Editorial Policy — demo page')">Editorial Policy</a>
+        <a onclick="toast('Contact — demo page')">Contact</a>
+        <a onclick="toast('Privacy Policy — demo page')">Privacy</a>
+      </div>
+      <div>
+        <h4>Morning Brief newsletter</h4>
+        <p class="small" style="color:#aeb4d6;margin-bottom:10px">Deals & gadget news, weekday mornings.</p>
+        <form class="fnl" onsubmit="return subscribe(event)">
+          <input type="email" placeholder="you@email.com" required>
+          <button class="btn block" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 GadgetsNow US. A demonstration mockup — all data is illustrative.</div>
+      <div><strong style="color:#aeb4d6">Affiliate disclosure:</strong> We may earn a commission from links on this site.</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const RB={"Amazon":"rb-amazon","Best Buy":"rb-bestbuy","Walmart":"rb-walmart","Target":"rb-target"};
+const GR=["g1","g2","g3","g4","g5","g6","g7","g8","g9","gdark"];
+
+const DEALS=[
+ {name:"Apple iPhone 17 Pro (256GB)",r:"Amazon",cat:"Phones",was:1199,now:1099,img:"g1",expiry:"2d 4h"},
+ {name:"Sony WH-1000XM6 Headphones",r:"Best Buy",cat:"Audio",was:449,now:328,img:"g6",expiry:"1d 9h"},
+ {name:"Samsung 65\" OLED S95F TV",r:"Walmart",cat:"Smart Home",was:2599,now:1797,img:"gdark",expiry:"3d 2h"},
+ {name:"MacBook Air 15\" M4 (512GB)",r:"Amazon",cat:"Laptops",was:1499,now:1249,img:"g8",expiry:"5h 40m"},
+ {name:"AirPods Pro 3",r:"Target",cat:"Audio",was:249,now:189,img:"g2",expiry:"2d 1h"},
+ {name:"Anker 20K MagSafe Power Bank",r:"Amazon",cat:"Smart Home",was:79,now:44,img:"g4",expiry:"18h"},
+ {name:"Dell XPS 14 (Core Ultra 7)",r:"Best Buy",cat:"Laptops",was:1699,now:1349,img:"g9",expiry:"4d"},
+ {name:"Ring Battery Doorbell Pro",r:"Walmart",cat:"Smart Home",was:229,now:149,img:"g5",expiry:"1d 3h"},
+ {name:"Google Pixel Buds Pro 2",r:"Target",cat:"Audio",was:229,now:169,img:"g3",expiry:"22h"},
+ {name:"Samsung Galaxy S26 (128GB)",r:"Amazon",cat:"Phones",was:899,now:749,img:"g7",expiry:"2d 6h"},
+ {name:"LG Gram Pro 16 Laptop",r:"Best Buy",cat:"Laptops",was:1799,now:1499,img:"g2",expiry:"3d 8h"},
+ {name:"Amazon Echo Show 11",r:"Amazon",cat:"Smart Home",was:279,now:199,img:"g6",expiry:"11h"}
+];
+
+const NEWS=[
+ {t:"iPhone 17 Pro review: the titanium redesign that finally justifies the upgrade",cat:"Phones",tc:"phones",time:"2h ago",img:"g1"},
+ {t:"Google's Pixel 10 leans all-in on on-device Gemini — is it enough to beat Apple?",cat:"AI",tc:"ai",time:"3h ago",img:"g2"},
+ {t:"Samsung Galaxy Watch 8 gets FDA-cleared blood pressure monitoring in the US",cat:"Wearables",tc:"wearables",time:"5h ago",img:"g4"},
+ {t:"Netflix raises US Standard tier to $18.99 as the ad plan quietly improves",cat:"Streaming",tc:"streaming",time:"7h ago",img:"g6"},
+ {t:"Nintendo Switch 2 restocks hit Best Buy and Walmart — here's where to look",cat:"Gaming",tc:"gaming",time:"8h ago",img:"g8"},
+ {t:"Amazon's new Echo Hub turns any room into a smart-home command center",cat:"Home Tech",tc:"home",time:"10h ago",img:"g5"},
+ {t:"Anthropic and OpenAI both ship agents that book your travel — we tested them",cat:"AI",tc:"ai",time:"12h ago",img:"g9"},
+ {t:"Oura Ring 5 vs Samsung Galaxy Ring: which smart ring is worth $349?",cat:"Wearables",tc:"wearables",time:"14h ago",img:"g3"},
+ {t:"Disney+ and Hulu finish their merger — what changes for your bill",cat:"Streaming",tc:"streaming",time:"16h ago",img:"g7"},
+ {t:"The best budget phone of 2026 costs $299 and shames flagships on battery",cat:"Phones",tc:"phones",time:"18h ago",img:"g8"},
+ {t:"Steam Deck 2 rumored for holiday 2026 with an OLED-only lineup",cat:"Gaming",tc:"gaming",time:"20h ago",img:"gdark"},
+ {t:"Matter 1.4 finally makes smart-home gadgets talk to each other — mostly",cat:"Home Tech",tc:"home",time:"1d ago",img:"g6"}
+];
+
+const COUPONS=[
+ {r:"Amazon",disc:"$25 off $100+",code:"GNOW25",bg:"var(--amazon)",fg:"#111"},
+ {r:"Best Buy",disc:"15% off audio",code:"SOUND15",bg:"var(--bestbuy)",fg:"#fff"},
+ {r:"Walmart",disc:"$50 off TVs",code:"BIGVIEW50",bg:"var(--walmart)",fg:"#fff"},
+ {r:"Target",disc:"20% off smart home",code:"HOME20",bg:"var(--target)",fg:"#fff"}
+];
+
+const ESIMS=[
+ {p:"Airalo",dest:["Europe"],cov:"39 countries (Eurolink)",data:"10GB",dataN:10,val:30,price:37,unl:false,bg:"#f76c1c"},
+ {p:"Holafly",dest:["Europe"],cov:"32 countries",data:"Unlimited",dataN:999,val:15,price:64,unl:true,bg:"#00c2a8"},
+ {p:"Saily",dest:["Global"],cov:"150+ countries",data:"20GB",dataN:20,val:30,price:43,unl:false,bg:"#5b4bf5"},
+ {p:"Nomad",dest:["Japan"],cov:"Japan",data:"10GB",dataN:10,val:30,price:19,unl:false,bg:"#111827"},
+ {p:"Airalo",dest:["Japan"],cov:"Japan (Moshi Moshi)",data:"5GB",dataN:5,val:15,price:11,unl:false,bg:"#f76c1c"},
+ {p:"Holafly",dest:["Mexico"],cov:"Mexico",data:"Unlimited",dataN:999,val:7,price:27,unl:true,bg:"#00c2a8"},
+ {p:"Saily",dest:["United Kingdom"],cov:"United Kingdom",data:"5GB",dataN:5,val:30,price:16,unl:false,bg:"#5b4bf5"},
+ {p:"Nomad",dest:["Global"],cov:"120 countries",data:"10GB",dataN:10,val:30,price:39,unl:false,bg:"#111827"},
+ {p:"Airalo",dest:["Thailand"],cov:"Thailand",data:"Unlimited",dataN:999,val:15,price:35,unl:true,bg:"#f76c1c"},
+ {p:"Saily",dest:["Mexico"],cov:"Mexico",data:"3GB",dataN:3,val:30,price:9,unl:false,bg:"#5b4bf5"}
+];
+
+const PLANS=[
+ {c:"T-Mobile",plan:"Go5G Plus",price:90,data:"Unlimited premium",hotspot:"50GB",perks:"Netflix, Apple TV+, free roaming",bg:"#e20074",rank:1},
+ {c:"Verizon",plan:"Unlimited Plus",price:80,data:"Unlimited premium",hotspot:"30GB",perks:"Disney+ or Apple One pick",bg:"#ee0000",rank:2},
+ {c:"AT&T",plan:"Unlimited Premium PL",price:85,data:"Unlimited premium",hotspot:"60GB",perks:"HBO not incl., free roaming",bg:"#00a8e0",rank:4},
+ {c:"Mint Mobile",plan:"Unlimited",price:30,data:"Unlimited*",hotspot:"10GB",perks:"12-mo upfront, uses T-Mobile net",bg:"#00a950",rank:3},
+ {c:"Visible",plan:"Visible+",price:45,data:"Unlimited premium",hotspot:"Unlimited",perks:"Global pass days, on Verizon net",bg:"#000000",rank:5},
+ {c:"US Mobile",plan:"Unlimited Premium",price:44,data:"Unlimited premium",hotspot:"50GB",perks:"Pick Verizon/T-Mo/AT&T network",bg:"#ff5a1f",rank:6}
+];
+
+const PROVIDERS=[
+ {p:"Xfinity",type:"Cable",speed:"75–1,200 Mbps",price:"$40–$85/mo",bg:"#000",note:"Widest US cable footprint"},
+ {p:"Spectrum",type:"Cable",speed:"100–1,000 Mbps",price:"$50–$80/mo",bg:"#003057",note:"No data caps, no contracts"},
+ {p:"AT&T Fiber",type:"Fiber",speed:"300–5,000 Mbps",price:"$55–$180/mo",bg:"#00a8e0",note:"Symmetrical upload speeds"},
+ {p:"Verizon Fios",type:"Fiber",speed:"300–2,000 Mbps",price:"$50–$110/mo",bg:"#ee0000",note:"Top-rated for reliability"},
+ {p:"T-Mobile Home",type:"5G",speed:"87–415 Mbps",price:"$50/mo",bg:"#e20074",note:"No equipment fees, flat price"}
+];
+
+const VPNS=[
+ {n:"NordVPN",rank:1,rating:4.9,price:3.39,mb:"30-day",bg:"#4687ff",feat:["10 Gbps servers","Threat Protection","Independently audited","6 simultaneous devices"]},
+ {n:"ExpressVPN",rank:2,rating:4.7,price:4.99,mb:"30-day",bg:"#da3940",feat:["Lightway protocol","Best for streaming","94 countries","TrustedServer (RAM-only)"]},
+ {n:"Surfshark",rank:3,rating:4.6,price:2.19,mb:"30-day",bg:"#1ebfbf",feat:["Unlimited devices","CleanWeb ad-block","Cheapest long-term","Camouflage mode"]},
+ {n:"Proton VPN",rank:4,rating:4.5,price:4.49,mb:"30-day",bg:"#6d4aff",feat:["Swiss privacy laws","Secure Core routing","Strong free tier","Open-source apps"]}
+];
+
+/* ============================================================
+   ROUTING
+============================================================ */
+const ROUTES=["home","news","article","deals","esims","plans","internet","vpns","tools","newsletter"];
+function go(r){
+  if(!ROUTES.includes(r))r="home";
+  location.hash="#/"+r;
+}
+function render(r){
+  ROUTES.forEach(x=>document.getElementById("page-"+x).classList.toggle("active",x===r));
+  document.querySelectorAll(".mainnav a[data-route]").forEach(a=>a.classList.toggle("active",a.dataset.route===r));
+  document.getElementById("mainnav").classList.remove("open");
+  window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});
+}
+function handleHash(){
+  let r=(location.hash||"#/home").replace("#/","");
+  if(!ROUTES.includes(r))r="home";
+  render(r);
+}
+window.addEventListener("hashchange",handleHash);
+
+/* ============================================================
+   UI HELPERS
+============================================================ */
+function toggleMenu(){document.getElementById("mainnav").classList.toggle("open");}
+function openSearch(){document.getElementById("searchOverlay").classList.add("open");setTimeout(()=>document.getElementById("searchInput").focus(),50);}
+function closeSearch(){document.getElementById("searchOverlay").classList.remove("open");}
+function doSearch(){const q=document.getElementById("searchInput").value;closeSearch();toast('Demo search for "'+q+'" — showing all results');go('news');}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSearch();});
+let toastT;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);}
+function subscribe(e){e.preventDefault();const inp=e.target.querySelector("input");toast("🎉 Subscribed "+inp.value+" (demo)");inp.value="";return false;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ============================================================
+   DEAL CARDS
+============================================================ */
+function dealCard(d,cls){
+  const off=Math.round((1-d.now/d.was)*100);
+  return `<div class="card hover deal-card ${cls||''}">
+    <div class="imgph ${d.img}" style="border-radius:0;min-height:130px"><span>IMG: ${esc(d.name.split("(")[0])}</span><span class="lbl">IMG: deal-${d.img}.jpg</span></div>
+    <div class="body">
+      <span class="rbadge ${RB[d.r]}">${d.r}</span>
+      <div style="font-weight:700;font-size:14px;margin:8px 0 2px;line-height:1.3;min-height:37px">${esc(d.name)}</div>
+      <div class="price-row"><span class="price-now">$${d.now.toLocaleString()}</span><span class="price-was">$${d.was.toLocaleString()}</span><span class="off">${off}% OFF</span></div>
+      ${cls==='full'?`<div class="countdown" style="margin-bottom:8px">⏳ Ends in ${d.expiry}</div>`:''}
+      <button class="btn deal block sm" onclick="toast('Redirecting to ${d.r} (demo affiliate link)')">View deal</button>
+    </div>
+  </div>`;
+}
+function renderHomeDeals(){document.getElementById("homeDeals").innerHTML=DEALS.slice(0,6).map(d=>dealCard(d)).join("");}
+
+let dealFilter={retailer:"All",cat:"All"};
+function filterDeals(k,v,btn){
+  dealFilter[k]=v;
+  btn.parentElement.querySelectorAll(".pill").forEach(p=>p.classList.remove("on"));btn.classList.add("on");
+  renderDeals();
+}
+function renderDeals(){
+  const list=DEALS.filter(d=>(dealFilter.retailer==="All"||d.r===dealFilter.retailer)&&(dealFilter.cat==="All"||d.cat===dealFilter.cat));
+  const el=document.getElementById("dealsGrid");
+  el.innerHTML=list.length?list.map(d=>dealCard(d,"full")).join(""):`<div class="muted" style="grid-column:1/-1;padding:30px;text-align:center">No deals match those filters right now.</div>`;
+}
+function renderCoupons(){
+  document.getElementById("couponGrid").innerHTML=COUPONS.map(c=>`
+    <div class="coupon">
+      <span class="rbadge" style="background:${c.bg};color:${c.fg}">${c.r}</span>
+      <div class="disc">${c.disc}</div>
+      <div class="code"><span id="cc-${c.code}">${c.code}</span><button class="copybtn" onclick="copyCode('${c.code}')">Copy</button></div>
+      <button class="btn ghost sm block" onclick="toast('Redirecting to ${c.r} (demo affiliate link)')">Shop &amp; apply</button>
+    </div>`).join("");
+}
+function copyCode(code){navigator.clipboard&&navigator.clipboard.writeText(code);toast("Copied code "+code);}
+
+/* ============================================================
+   NEWS
+============================================================ */
+function newsCard(n){
+  return `<article class="card hover" onclick="go('article')" style="cursor:pointer">
+    <div class="imgph ${n.img}" style="border-radius:0;min-height:150px"><span class="lbl">IMG: news-${n.img}.jpg</span></div>
+    <div style="padding:16px">
+      <span class="tag ${n.tc}">${n.cat}</span>
+      <h3 style="font-size:16.5px;margin:10px 0 8px;line-height:1.35">${esc(n.t)}</h3>
+      <span class="muted small">${n.time} · 6 min read</span>
+    </div>
+  </article>`;
+}
+function renderHomeNews(){document.getElementById("homeNews").innerHTML=NEWS.slice(0,6).map(newsCard).join("");}
+function filterNews(topic,btn){
+  document.querySelectorAll("#newsFilters button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  const list=topic==="All"?NEWS:NEWS.filter(n=>n.cat===topic);
+  document.getElementById("newsGrid").innerHTML=list.map(newsCard).join("");
+}
+function renderNews(){document.getElementById("newsGrid").innerHTML=NEWS.map(newsCard).join("");}
+
+/* ============================================================
+   eSIMs
+============================================================ */
+function renderEsims(){
+  const dest=document.getElementById("esimDest").value;
+  const data=document.getElementById("esimData").value;
+  const val=document.getElementById("esimVal").value;
+  const list=ESIMS.filter(e=>{
+    if(dest!=="All"&&!e.dest.includes(dest))return false;
+    if(data==="small"&&e.dataN>5)return false;
+    if(data==="mid"&&(e.dataN<5||e.dataN>20))return false;
+    if(data==="unl"&&!e.unl)return false;
+    if(val!=="All"&&e.val>+val)return false;
+    return true;
+  });
+  const tb=document.getElementById("esimTable");
+  tb.innerHTML=list.length?list.map(e=>`<tr>
+    <td><span class="provlogo" style="background:${e.bg}">${e.p[0]}</span>${e.p}</td>
+    <td>${esc(e.cov)}</td><td><strong>${e.data}</strong></td><td>${e.val} days</td>
+    <td><strong>$${e.price}</strong></td>
+    <td>${e.unl?'<span class="badge-unl">Unlimited</span>':'<span class="badge-no">Capped</span>'}</td>
+    <td><button class="btn deal sm" onclick="toast('Redirecting to ${e.p} (demo affiliate link)')">Get eSIM</button></td>
+  </tr>`).join(""):`<tr><td colspan="7" style="text-align:center;padding:26px" class="muted">No plans match those filters.</td></tr>`;
+}
+
+/* ============================================================
+   WIRELESS PLANS
+============================================================ */
+let planSort="rank";
+function sortPlans(s,btn){
+  planSort=s;
+  btn.parentElement.querySelectorAll(".pill").forEach(p=>p.classList.remove("on"));btn.classList.add("on");
+  renderPlans();
+}
+function renderPlans(){
+  let list=[...PLANS];
+  if(planSort==="priceAsc")list.sort((a,b)=>a.price-b.price);
+  else if(planSort==="priceDesc")list.sort((a,b)=>b.price-a.price);
+  else list.sort((a,b)=>a.rank-b.rank);
+  document.getElementById("plansTable").innerHTML=list.map(p=>`<tr>
+    <td><span class="provlogo" style="background:${p.bg}">${p.c[0]}</span>${p.c}</td>
+    <td>${esc(p.plan)}</td><td><strong style="font-size:16px">$${p.price}</strong><span class="muted small">/mo</span></td>
+    <td>${esc(p.data)}</td><td>${esc(p.hotspot)}</td><td class="small">${esc(p.perks)}</td>
+    <td><button class="btn sm" onclick="toast('Redirecting to ${p.c} (demo affiliate link)')">Get plan</button></td>
+  </tr>`).join("");
+}
+
+/* ============================================================
+   INTERNET
+============================================================ */
+function providerCard(p){
+  return `<div class="card hover" style="padding:18px;display:flex;gap:16px;align-items:center">
+    <span class="provlogo" style="background:${p.bg};width:46px;height:46px;font-size:18px">${p.p[0]}</span>
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:8px"><strong style="font-size:17px">${p.p}</strong><span class="badge-unl" style="background:var(--accent-soft);color:var(--accent)">${p.type}</span></div>
+      <div class="small muted" style="margin:2px 0">${p.note}</div>
+      <div style="display:flex;gap:18px;margin-top:6px;font-size:14px"><span>⚡ <strong>${p.speed}</strong></span><span>💵 <strong>${p.price}</strong></span></div>
+    </div>
+    <button class="btn ghost sm" onclick="toast('Redirecting to ${p.p} (demo affiliate link)')">Check availability</button>
+  </div>`;
+}
+function renderInternet(){document.getElementById("internetGrid").innerHTML=PROVIDERS.map(providerCard).join("");}
+function checkZip(){
+  const z=document.getElementById("zipInput").value.trim();
+  const msg=document.getElementById("zipMsg");
+  if(!/^\d{5}$/.test(z)){msg.textContent="⚠️ Please enter a valid 5-digit ZIP code.";msg.style.color="var(--deal)";return;}
+  msg.style.color="var(--ok)";
+  msg.textContent="✓ Showing "+PROVIDERS.length+" providers serving "+z+" (demo — sample availability).";
+  document.getElementById("internetGrid").scrollIntoView({behavior:"smooth"});
+}
+
+/* ============================================================
+   VPNs
+============================================================ */
+function stars(r){const full=Math.round(r);return "★★★★★".slice(0,full)+"☆☆☆☆☆".slice(0,5-full);}
+function renderVpns(){
+  document.getElementById("vpnList").innerHTML=VPNS.map(v=>`
+   <div class="card hover" style="padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center">
+     <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+       <span class="rank-badge">${v.rank}</span>
+       <span class="provlogo" style="background:${v.bg};width:52px;height:52px;font-size:20px">${v.n[0]}</span>
+     </div>
+     <div>
+       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><strong style="font-size:19px">${v.n}</strong><span class="stars">${stars(v.rating)}</span><span class="small muted">${v.rating}/5</span></div>
+       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${v.feat.map(f=>`<span class="pill" style="pointer-events:none">${esc(f)}</span>`).join("")}</div>
+     </div>
+     <div style="text-align:center;min-width:150px">
+       <div style="font-size:26px;font-weight:900;color:var(--accent)">$${v.price}<span class="small muted" style="font-weight:600">/mo</span></div>
+       <div class="small muted" style="margin-bottom:8px">${v.mb} money-back</div>
+       <button class="btn deal block sm" onclick="toast('Redirecting to ${v.n} (demo affiliate link)')">Get deal</button>
+     </div>
+   </div>`).join("");
+}
+
+/* ============================================================
+   TOOLS
+============================================================ */
+function matchRows(items){return `<div class="matchlist">${items.map(i=>`<div class="matchrow"><span class="provlogo" style="background:${i.bg};width:26px;height:26px;font-size:12px">${i.name[0]}</span><span><strong>${i.name}</strong><br><span class="muted small">${i.sub}</span></span><span class="m-price">${i.price}</span></div>`).join("")}</div>`;}
+
+/* --- Tool 1: eSIM Data Calculator (reusable) --- */
+function esimCalcHTML(id){
+ return `<div class="tool">
+   <div class="tool-head"><div class="ico">🌍</div><div><h3>eSIM Data Calculator</h3><div class="small muted">Estimate the GB you'll need abroad</div></div></div>
+   <div class="tool-body">
+     <div class="field"><label>Trip length: <strong id="${id}-daysV">7</strong> days</label>
+       <input type="range" min="1" max="30" value="7" id="${id}-days" oninput="calcEsim('${id}')"></div>
+     <div class="field"><label>Traveler type</label>
+       <div class="seg" id="${id}-type">
+         <button class="on" data-v="light" onclick="segPick(this);calcEsim('${id}')">Light</button>
+         <button data-v="medium" onclick="segPick(this);calcEsim('${id}')">Medium</button>
+         <button data-v="heavy" onclick="segPick(this);calcEsim('${id}')">Heavy</button>
+       </div></div>
+     <div class="field"><label>Activities</label>
+       <div class="toggles">
+         <label class="toggle"><input type="checkbox" id="${id}-maps" checked onchange="calcEsim('${id}')"> 🗺️ Maps</label>
+         <label class="toggle"><input type="checkbox" id="${id}-social" checked onchange="calcEsim('${id}')"> 📱 Social</label>
+         <label class="toggle"><input type="checkbox" id="${id}-stream" onchange="calcEsim('${id}')"> 🎬 Streaming</label>
+       </div></div>
+     <div class="result">
+       <div class="muted small" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700">Recommended data</div>
+       <div class="big"><span id="${id}-out">7</span> GB</div>
+       <div class="sub" id="${id}-sub">≈ 1 GB/day · matched to your trip</div>
+       <div id="${id}-match"></div>
+       <button class="btn deal block sm" style="margin-top:12px" onclick="go('esims')">See recommended eSIMs →</button>
+     </div>
+   </div></div>`;
+}
+function segPick(btn){btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
+function calcEsim(id){
+  const days=+document.getElementById(id+"-days").value;
+  document.getElementById(id+"-daysV").textContent=days;
+  const type=document.getElementById(id+"-type").querySelector(".on").dataset.v;
+  const base={light:0.6,medium:1.2,heavy:2.2}[type];
+  let perDay=base;
+  if(document.getElementById(id+"-maps").checked)perDay+=0.2;
+  if(document.getElementById(id+"-social").checked)perDay+=0.4;
+  if(document.getElementById(id+"-stream").checked)perDay+=1.5;
+  let gb=Math.max(1,Math.ceil(perDay*days));
+  document.getElementById(id+"-out").textContent=gb;
+  document.getElementById(id+"-sub").textContent="≈ "+perDay.toFixed(1)+" GB/day over "+days+" days";
+  let picks;
+  if(perDay>=2.5||gb>25)picks=[{name:"Holafly",sub:"Unlimited · 15 days",price:"$64",bg:"#00c2a8"},{name:"Saily",sub:"20GB Global · 30 days",price:"$43",bg:"#5b4bf5"}];
+  else if(gb>=10)picks=[{name:"Saily",sub:"20GB Global · 30 days",price:"$43",bg:"#5b4bf5"},{name:"Airalo",sub:"10GB Eurolink · 30 days",price:"$37",bg:"#f76c1c"}];
+  else picks=[{name:"Airalo",sub:"5GB · 15 days",price:"$11",bg:"#f76c1c"},{name:"Nomad",sub:"10GB · 30 days",price:"$19",bg:"#111827"}];
+  document.getElementById(id+"-match").innerHTML=matchRows(picks);
+}
+
+/* --- Tool 2: Wireless Plan Finder --- */
+function wirelessHTML(){
+ return `<div class="tool">
+   <div class="tool-head"><div class="ico">📶</div><div><h3>Wireless Plan Cost Estimator</h3><div class="small muted">Find your monthly cost & matching plans</div></div></div>
+   <div class="tool-body">
+     <div class="field"><label># of lines: <strong id="wf-linesV">2</strong></label>
+       <input type="range" min="1" max="5" value="2" id="wf-lines" oninput="calcWireless()"></div>
+     <div class="field"><label>Data need</label>
+       <div class="seg" id="wf-data">
+         <button data-v="light" onclick="segPick(this);calcWireless()">Light (≤5GB)</button>
+         <button class="on" data-v="unl" onclick="segPick(this);calcWireless()">Unlimited</button>
+         <button data-v="premium" onclick="segPick(this);calcWireless()">Unlimited+</button>
+       </div></div>
+     <div class="field"><label>Mobile hotspot</label>
+       <div class="toggles"><label class="toggle"><input type="checkbox" id="wf-hotspot" onchange="calcWireless()"> Need hotspot data</label></div></div>
+     <div class="result">
+       <div class="muted small" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700">Estimated monthly</div>
+       <div class="big">$<span id="wf-out">60</span><span class="small muted" style="font-weight:600">/mo</span></div>
+       <div class="sub" id="wf-sub">for 2 lines</div>
+       <div id="wf-match"></div>
+       <button class="btn deal block sm" style="margin-top:12px" onclick="go('plans')">Compare all plans →</button>
+     </div>
+   </div></div>`;
+}
+function calcWireless(){
+  const lines=+document.getElementById("wf-lines").value;
+  document.getElementById("wf-linesV").textContent=lines;
+  const data=document.getElementById("wf-data").querySelector(".on").dataset.v;
+  const per={light:20,unl:35,premium:50}[data];
+  const hs=document.getElementById("wf-hotspot").checked?10:0;
+  let base=(per+hs)*lines;
+  if(lines>=3)base=Math.round(base*0.85); // multi-line discount
+  document.getElementById("wf-out").textContent=base;
+  document.getElementById("wf-sub").textContent="for "+lines+" line"+(lines>1?"s":"")+(lines>=3?" · multi-line discount applied":"");
+  let picks;
+  if(data==="light")picks=[{name:"Mint Mobile",sub:"5GB plan",price:"$20/mo",bg:"#00a950"},{name:"US Mobile",sub:"Flexible starter",price:"$25/mo",bg:"#ff5a1f"}];
+  else if(data==="premium")picks=[{name:"T-Mobile",sub:"Go5G Plus",price:"$90/mo",bg:"#e20074"},{name:"Verizon",sub:"Unlimited Plus",price:"$80/mo",bg:"#ee0000"}];
+  else picks=[{name:"Visible",sub:"Visible+",price:"$45/mo",bg:"#000"},{name:"Mint Mobile",sub:"Unlimited",price:"$30/mo",bg:"#00a950"}];
+  document.getElementById("wf-match").innerHTML=matchRows(picks);
+}
+
+/* --- Tool 3: Internet Speed Recommender --- */
+function internetHTML(){
+ return `<div class="tool">
+   <div class="tool-head"><div class="ico">🏠</div><div><h3>Internet Speed Recommender</h3><div class="small muted">Find the right Mbps tier</div></div></div>
+   <div class="tool-body">
+     <div class="field"><label>Household size: <strong id="in-sizeV">3</strong> people</label>
+       <input type="range" min="1" max="7" value="3" id="in-size" oninput="calcInternet()"></div>
+     <div class="field"><label>Heaviest activity</label>
+       <div class="seg" id="in-act">
+         <button data-v="browse" onclick="segPick(this);calcInternet()">Browsing</button>
+         <button class="on" data-v="wfh" onclick="segPick(this);calcInternet()">WFH / video calls</button>
+         <button data-v="4k" onclick="segPick(this);calcInternet()">4K streaming</button>
+         <button data-v="gaming" onclick="segPick(this);calcInternet()">Gaming</button>
+       </div></div>
+     <div class="result">
+       <div class="muted small" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700">Recommended tier</div>
+       <div class="big"><span id="in-out">300</span> Mbps</div>
+       <div class="sub" id="in-sub">Comfortable for your household</div>
+       <div id="in-match"></div>
+       <button class="btn deal block sm" style="margin-top:12px" onclick="go('internet')">See providers →</button>
+     </div>
+   </div></div>`;
+}
+function calcInternet(){
+  const size=+document.getElementById("in-size").value;
+  document.getElementById("in-sizeV").textContent=size;
+  const act=document.getElementById("in-act").querySelector(".on").dataset.v;
+  const base={browse:50,wfh:100,"4k":200,gaming:250}[act];
+  let mbps=base+size*40;
+  // round to common tiers
+  const tiers=[100,300,500,1000,2000];
+  let rec=tiers.find(t=>t>=mbps)||2000;
+  document.getElementById("in-out").textContent=rec.toLocaleString();
+  document.getElementById("in-sub").textContent="Based on "+size+" people, mostly "+({browse:"browsing",wfh:"work-from-home",'4k':"4K streaming",gaming:"gaming"}[act]);
+  let picks;
+  if(rec>=1000)picks=[{name:"AT&T Fiber",sub:"1 Gig symmetrical",price:"$80/mo",bg:"#00a8e0"},{name:"Verizon Fios",sub:"Gigabit",price:"$90/mo",bg:"#ee0000"}];
+  else if(rec>=300)picks=[{name:"Xfinity",sub:"Fast tier",price:"$60/mo",bg:"#000"},{name:"Spectrum",sub:"Ultra 500",price:"$70/mo",bg:"#003057"}];
+  else picks=[{name:"T-Mobile Home",sub:"5G home internet",price:"$50/mo",bg:"#e20074"},{name:"Xfinity",sub:"Connect tier",price:"$40/mo",bg:"#000"}];
+  document.getElementById("in-match").innerHTML=matchRows(picks);
+}
+
+/* --- Tool 4: Trade-in Estimator --- */
+function tradeinHTML(){
+ return `<div class="tool">
+   <div class="tool-head"><div class="ico">💱</div><div><h3>Phone Trade-In Estimator</h3><div class="small muted">Ballpark your device's value</div></div></div>
+   <div class="tool-body">
+     <div class="field"><label>Brand</label><select id="ti-brand" onchange="calcTradein()"><option>Apple</option><option>Samsung</option><option>Google</option></select></div>
+     <div class="field"><label>Model</label><select id="ti-model" onchange="calcTradein()">
+       <option data-b="800">iPhone 16 Pro</option><option data-b="620">iPhone 16</option>
+       <option data-b="430">iPhone 15</option><option data-b="300">iPhone 14</option></select></div>
+     <div class="field"><label>Condition</label>
+       <div class="seg" id="ti-cond">
+         <button class="on" data-v="1" onclick="segPick(this);calcTradein()">Flawless</button>
+         <button data-v="0.7" onclick="segPick(this);calcTradein()">Good</button>
+         <button data-v="0.4" onclick="segPick(this);calcTradein()">Cracked</button>
+       </div></div>
+     <div class="result">
+       <div class="muted small" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700">Estimated trade-in</div>
+       <div class="big">$<span id="ti-lo">560</span>–$<span id="ti-hi">800</span></div>
+       <div class="sub">Range across major buyback programs</div>
+       <button class="btn deal block sm" style="margin-top:12px" onclick="toast('Redirecting to trade-in partner (demo)')">Lock in a quote →</button>
+     </div>
+   </div></div>`;
+}
+function calcTradein(){
+  const sel=document.getElementById("ti-model");
+  const base=+sel.options[sel.selectedIndex].dataset.b;
+  const cond=+document.getElementById("ti-cond").querySelector(".on").dataset.v;
+  const hi=Math.round(base*cond);
+  const lo=Math.round(hi*0.7);
+  document.getElementById("ti-hi").textContent=hi;
+  document.getElementById("ti-lo").textContent=lo;
+}
+
+/* --- Tool 5: Data Usage Estimator --- */
+function usageHTML(){
+ return `<div class="tool">
+   <div class="tool-head"><div class="ico">📊</div><div><h3>Monthly Data Usage Estimator</h3><div class="small muted">Add up your GB/month</div></div></div>
+   <div class="tool-body">
+     <div class="field"><label>Video streaming: <strong id="us-strV">20</strong> hrs/mo</label><input type="range" min="0" max="120" value="20" id="us-str" oninput="calcUsage()"></div>
+     <div class="field"><label>Web & social: <strong id="us-webV">40</strong> hrs/mo</label><input type="range" min="0" max="200" value="40" id="us-web" oninput="calcUsage()"></div>
+     <div class="field"><label>Video calls: <strong id="us-callV">10</strong> hrs/mo</label><input type="range" min="0" max="80" value="10" id="us-call" oninput="calcUsage()"></div>
+     <div class="result">
+       <div class="muted small" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700">Estimated usage</div>
+       <div class="big"><span id="us-out">54</span> GB<span class="small muted" style="font-weight:600">/mo</span></div>
+       <div class="sub" id="us-sub">An unlimited plan is a safe pick</div>
+       <button class="btn deal block sm" style="margin-top:12px" onclick="go('plans')">Match me a plan →</button>
+     </div>
+   </div></div>`;
+}
+function calcUsage(){
+  const str=+document.getElementById("us-str").value;   // ~2GB/hr HD
+  const web=+document.getElementById("us-web").value;   // ~0.3GB/hr
+  const call=+document.getElementById("us-call").value; // ~1.2GB/hr
+  document.getElementById("us-strV").textContent=str;
+  document.getElementById("us-webV").textContent=web;
+  document.getElementById("us-callV").textContent=call;
+  const gb=Math.round(str*2+web*0.3+call*1.2);
+  document.getElementById("us-out").textContent=gb;
+  document.getElementById("us-sub").textContent=gb>50?"Heavy user — go unlimited premium":gb>15?"An unlimited plan is a safe pick":"A "+Math.ceil(gb/5)*5+"GB plan would cover you";
+}
+
+/* --- Tool 6: Roaming vs eSIM --- */
+function roamingHTML(){
+ return `<div class="tool">
+   <div class="tool-head"><div class="ico">✈️</div><div><h3>Roaming vs eSIM Comparison</h3><div class="small muted">See which is cheaper for your trip</div></div></div>
+   <div class="tool-body">
+     <div class="field"><label>Destination</label><select id="ro-dest" onchange="calcRoaming()"><option data-d="10">Europe</option><option data-d="10">Japan</option><option data-d="10">Mexico</option><option data-d="12">Global / multi-country</option></select></div>
+     <div class="field"><label>Trip length: <strong id="ro-daysV">10</strong> days</label><input type="range" min="1" max="30" value="10" id="ro-days" oninput="calcRoaming()"></div>
+     <div class="result" style="display:grid;gap:12px">
+       <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="small muted">Carrier roaming pass</div><strong id="ro-carrier" style="font-size:22px">$100</strong></div>
+         <div style="text-align:right"><div class="small muted">Travel eSIM</div><strong id="ro-esim" style="font-size:22px;color:var(--ok)">$37</strong></div></div>
+       <div class="aff-band" id="ro-verdict" style="justify-content:center">eSIM saves you about $63 on this trip</div>
+       <button class="btn deal block sm" onclick="go('esims')">Browse travel eSIMs →</button>
+     </div>
+   </div></div>`;
+}
+function calcRoaming(){
+  const days=+document.getElementById("ro-days").value;
+  document.getElementById("ro-daysV").textContent=days;
+  const perDay=+document.getElementById("ro-dest").selectedOptions[0].dataset.d;
+  const carrier=days*perDay; // ~$10/day roaming
+  const esim=Math.max(11,Math.round(days*2.7)); // eSIM roughly $2.7/day
+  document.getElementById("ro-carrier").textContent="$"+carrier;
+  document.getElementById("ro-esim").textContent="$"+esim;
+  const diff=carrier-esim;
+  const v=document.getElementById("ro-verdict");
+  if(diff>0){v.textContent="🎉 eSIM saves you about $"+diff+" on this trip";v.style.background="var(--accent-soft)";v.style.color="#4b3fb0";}
+  else{v.textContent="Your carrier pass is competitive for this trip";v.style.background="var(--bg-3)";v.style.color="var(--ink-2)";}
+}
+
+/* ============================================================
+   MOUNT / INIT
+============================================================ */
+function initTools(){
+  document.getElementById("toolEsim").innerHTML=esimCalcHTML("t1");
+  document.getElementById("toolWireless").innerHTML=wirelessHTML();
+  document.getElementById("toolInternet").innerHTML=internetHTML();
+  document.getElementById("toolTradein").innerHTML=tradeinHTML();
+  document.getElementById("toolUsage").innerHTML=usageHTML();
+  document.getElementById("toolRoaming").innerHTML=roamingHTML();
+  document.getElementById("homeCalcMount").innerHTML=esimCalcHTML("th");
+  document.getElementById("esimCalcMount").innerHTML=esimCalcHTML("te");
+  calcEsim("t1");calcEsim("th");calcEsim("te");
+  calcWireless();calcInternet();calcTradein();calcUsage();calcRoaming();
+}
+function init(){
+  renderHomeDeals();renderHomeNews();
+  renderDeals();renderCoupons();
+  renderNews();
+  renderEsims();
+  renderPlans();
+  renderInternet();
+  renderVpns();
+  initTools();
+  handleHash();
+}
+init();
+</script>
+</body>
+</html>
