@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GadgetsNow US — Data & Monetization Integration Reference</title>
+<style>
+:root{
+  --accent:#5b4bf5;--accent-dark:#4433d6;--accent-soft:#eceafe;--deal:#e11d48;
+  --ink:#0f1222;--ink-2:#3b4256;--muted:#6b7280;--line:#e7e8ee;--bg:#f6f7fb;
+  --ok:#16a34a;--warn:#d97706;--bad:#dc2626;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em}
+a{color:var(--accent)}
+code{background:#f0eefe;border:1px solid #e0dcfb;border-radius:5px;padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:.88em;color:#3b2fb0}
+pre{background:#12162e;color:#e6e8f5;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+
+/* header */
+.hero{background:linear-gradient(120deg,#1c2350,#3b3fb0);color:#fff;padding:44px 0 40px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 13px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.hero h1{font-size:34px;margin:14px 0 8px}
+.hero p{opacity:.9;margin:0;max-width:680px}
+.hero .meta{margin-top:16px;font-size:13px;opacity:.75}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(16,18,34,.05),0 8px 24px rgba(16,18,34,.05);margin:22px 0}
+.section-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h2.sec{font-size:24px;margin:40px 0 4px;padding-top:14px;border-top:2px solid var(--line)}
+h2.sec:first-of-type{border-top:none}
+
+/* master table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:820px}
+th{background:#12162e;color:#fff;text-align:left;padding:12px 13px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+td{padding:12px 13px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fafbff}
+.pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.p-green{background:#dcfce7;color:#15803d}
+.p-amber{background:#fef3c7;color:#b45309}
+.p-red{background:#fee2e2;color:#b91c1c}
+.p-gray{background:#eef0f7;color:#4b5563}
+.p-blue{background:#e0f2fe;color:#0369a1}
+
+/* detail blocks */
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:14px 0}
+.kv dt{font-weight:700;color:var(--ink-2);font-size:13.5px}
+.kv dd{margin:0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin:0 4px 4px 0}
+.callout{border-left:4px solid var(--accent);background:#f7f6ff;border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:13.5px}
+.callout.warn{border-color:var(--warn);background:#fffbeb}
+.callout.ok{border-color:var(--ok);background:#f0fdf4}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:12px;margin-right:8px}
+ul{margin:10px 0;padding-left:22px}
+li{margin:4px 0}
+.footer{color:var(--muted);font-size:12.5px;text-align:center;padding:30px 0 50px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+@media print{.hero{background:#1c2350!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+@media(max-width:640px){.kv{grid-template-columns:1fr}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">Internal Handoff · Confidential</span>
+    <h1>GadgetsNow US — Data & Monetization Integration Reference</h1>
+    <p>How each widget gets its real data, whether an API exists, which affiliate program powers it, what it costs, and how hard it is to rank. Built for the product, editorial, and engineering teams.</p>
+    <div class="meta">Prepared Aug 2026 · Covers all 6 core sections + tools · Pair with the live mockup (<code>index.html</code>)</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- HOW TO READ -->
+<div class="card">
+  <div class="section-label">Start here</div>
+  <h3 style="margin:6px 0 10px">The mental model for every section</h3>
+  <p>Each widget needs <strong>two independent things</strong>, and they almost always come from different places:</p>
+  <ul>
+    <li><strong>The data</strong> (prices, plans, availability) — from a provider <strong>API</strong>, an affiliate-network <strong>product feed</strong>, or <strong>manual/editorial</strong> entry.</li>
+    <li><strong>The money link</strong> — a tracking link from an <strong>affiliate program</strong> (usually joined via a network like Impact, CJ, FlexOffers, Awin, or PartnerStack).</li>
+  </ul>
+  <p>Automatic (API/feed) data usually requires you to be an <strong>approved affiliate/partner first</strong>, and any API key must live on a <strong>backend</strong> — never in the browser. So the universal rollout is: <em>manual + affiliate links now → automate the data once approved.</em></p>
+  <div class="legend">
+    <span><span class="pill p-green">Easy / Free / Open</span></span>
+    <span><span class="pill p-amber">Conditional / By approval</span></span>
+    <span><span class="pill p-red">Hard / None</span></span>
+  </div>
+</div>
+
+<!-- MASTER TABLE -->
+<h2 class="sec">1 · Master summary</h2>
+<div class="tablewrap">
+<table>
+<thead><tr>
+  <th>Section</th><th>Data source</th><th>API?</th><th>Cost of API/data</th>
+  <th>Affiliate program(s)</th><th>Network</th><th>SEO difficulty</th><th>Priority</th>
+</tr></thead>
+<tbody>
+<tr>
+  <td><strong>eSIMs</strong></td>
+  <td>Provider API (Airalo) + feeds; editorial curation</td>
+  <td><span class="pill p-green">Yes — Airalo public API</span></td>
+  <td>Free (data). Cost only if reselling eSIMs.</td>
+  <td>Airalo, Holafly, Saily, Nomad</td>
+  <td>Own portals + Impact / Awin / FlexOffers</td>
+  <td><span class="pill p-amber">Medium</span></td>
+  <td><span class="pill p-green">#1 — start here</span></td>
+</tr>
+<tr>
+  <td><strong>Today's / Best Deals</strong></td>
+  <td>Retailer APIs + affiliate product feeds</td>
+  <td><span class="pill p-amber">Best Buy free; Amazon (Creators API) needs 10 sales; Walmart API; Target feed</span></td>
+  <td>Free</td>
+  <td>Amazon Associates; Best Buy, Walmart, Target</td>
+  <td>Amazon direct; others via Impact / CJ</td>
+  <td><span class="pill p-amber">Medium–High</span></td>
+  <td><span class="pill p-green">High</span></td>
+</tr>
+<tr>
+  <td><strong>Wireless Plans</strong></td>
+  <td>Manual / editorial (no plan API exists)</td>
+  <td><span class="pill p-red">No</span></td>
+  <td>Free (your time)</td>
+  <td>US Mobile (direct), Mint, Verizon, others</td>
+  <td>US Mobile direct; FlexOffers / Sovrn / Impact / CJ</td>
+  <td><span class="pill p-amber">Medium–High</span></td>
+  <td><span class="pill p-amber">Medium</span></td>
+</tr>
+<tr>
+  <td><strong>Home Internet</strong></td>
+  <td>FCC Broadband Map (availability) + manual/commercial (pricing)</td>
+  <td><span class="pill p-green">Yes — FCC free</span> <span class="pill p-amber">pricing: paid/manual</span></td>
+  <td>FCC free; pricing data paid or manual</td>
+  <td>Xfinity, Spectrum, AT&T, Verizon, T-Mobile + lead-gen</td>
+  <td>CJ / Impact / FlexOffers + broadband lead networks</td>
+  <td><span class="pill p-red">Very High</span></td>
+  <td><span class="pill p-amber">Phase 2</span></td>
+</tr>
+<tr>
+  <td><strong>VPNs</strong></td>
+  <td>Editorial ratings; price/coupon automatable via network</td>
+  <td><span class="pill p-red">No catalog API</span> <span class="pill p-amber">prices via feed</span></td>
+  <td>Free</td>
+  <td>NordVPN, Surfshark, ExpressVPN, Proton</td>
+  <td>Impact / CJ / PartnerStack / Awin</td>
+  <td><span class="pill p-red">Very High</span></td>
+  <td><span class="pill p-blue">Monetize + adjacent content</span></td>
+</tr>
+<tr>
+  <td><strong>Coupons</strong></td>
+  <td>Affiliate-network coupon feeds</td>
+  <td><span class="pill p-amber">Via network</span></td>
+  <td>Free</td>
+  <td>Same as retailers/brands</td>
+  <td>Impact / CJ / Awin</td>
+  <td>—</td>
+  <td><span class="pill p-gray">Support</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="legend" style="color:var(--muted);font-size:12px">Payout note: VPNs and Home Internet have the highest payout-per-conversion; eSIMs and Deals have the best effort-to-reward for a newer site.</p>
+
+<!-- ESIM -->
+<h2 class="sec">2 · eSIMs <span class="pill p-green" style="font-size:12px;vertical-align:middle">Best opportunity</span></h2>
+<div class="card">
+  <dl class="kv">
+    <dt>What it is</dt><dd>Travel-eSIM marketplaces (resellers, not carriers). Airalo, Holafly, Saily, Nomad buy data wholesale worldwide and resell as installable eSIMs.</dd>
+    <dt>Data source</dt><dd><strong>Airalo Partner API</strong> (public, real catalog). Other brands: partner/distribution API by agreement (Holafly, Nomad) or affiliate feed / manual (Saily).</dd>
+    <dt>API cost</dt><dd>Free. You only pay wholesale per-eSIM <em>if you choose to resell</em>; in affiliate/compare mode there is no cost.</dd>
+    <dt>Affiliate</dt><dd>Airalo & Holafly have <strong>own programs</strong>; Saily via <strong>Awin</strong>; Nomad via <strong>FlexOffers</strong>. All support the compare-and-refer model.</dd>
+    <dt>SEO</dt><dd>Medium — strong volume, high buyer intent, far less saturated than VPN/internet. <strong>Your strongest starting niche.</strong></dd>
+  </dl>
+  <div class="callout ok"><strong>Recommendation:</strong> Launch with the <strong>Airalo Partner API</strong> for live self-updating data (widest catalog + sandbox), join Airalo + Holafly affiliate programs for links, then add Saily/Nomad. Curate ~3–5 plans per destination (cheap / mid / unlimited) across brands. Never scrape — it risks the affiliate accounts that pay you.</div>
+  <h4>Airalo integration (hand to devs)</h4>
+  <pre><code># 1. Token (cache ~24h; rate limit 3/min)
+POST https://partners-api.airalo.com/v2/token
+  Content-Type: application/x-www-form-urlencoded
+  client_id=…&client_secret=…&grant_type=client_credentials
+  → { data: { access_token, token_type:"Bearer", expires_in } }
+
+# 2. Catalog (rate limit 80/min)
+GET https://partners-api.airalo.com/v2/packages?limit=1000&page=1
+  Authorization: Bearer <token>
+  Accept-Language: en
+  → packages: package_id, title, operator, country/coverage,
+    price (net + retail), amount (MB), day (validity), is_unlimited, fair_usage
+
+# 3. Normalize → your ESIMS schema → cache in DB via cron (6–24h)
+# 4. Serve GET /api/esims → frontend fetch() replaces the static ESIMS array
+# 5. Show RETAIL price; attach affiliate link on "Get eSIM"; display lastSynced
+# (Reseller mode only) add POST /v2/orders + get-eSIM/QR endpoints</code></pre>
+  <p style="font-size:13px;margin:6px 0 0"><strong>Access:</strong> apply at <code>partners.airalo.com</code> (Reseller/API track, not just affiliate). Official PHP SDK: <code>github.com/Airalo/airalo-php-sdk</code>. Docs: <code>developers.partners.airalo.com</code>.</p>
+</div>
+
+<!-- DEALS -->
+<h2 class="sec">3 · Today's / Best Deals</h2>
+<div class="card">
+  <dl class="kv">
+    <dt>Data source</dt><dd>Retailer APIs + affiliate product feeds. <strong>Best Buy Developer API</strong> is free and self-serve (get a key today, no sales required). <strong>Amazon</strong> data now via the <strong>Creators API</strong> (PA-API retired) — requires ≥10 sales in 30 days first. <strong>Walmart</strong> has an affiliate Catalog API; <strong>Target</strong> provides a product feed via Impact.</dd>
+    <dt>Affiliate</dt><dd><strong>Amazon Associates</strong> (direct; keep 3 sales/180 days). Best Buy, Walmart, Target run on networks — mainly <strong>Impact</strong> (Best Buy historically CJ). One Impact account covers Walmart + Target + Best Buy.</dd>
+    <dt>Cost</dt><dd>Free.</dd>
+    <dt>SEO</dt><dd>Medium–High. Deal/roundup content ranks well and refreshes naturally.</dd>
+  </dl>
+  <div class="callout"><strong>Order of attack:</strong> Amazon Associates (manual via SiteStripe) to start earning immediately → Best Buy Developer API for your first <em>automatic</em> data example → add Walmart API + Target feed via Impact as approvals land.</div>
+  <div class="callout warn"><strong>Compliance:</strong> Prices change fast — with manual entry, update often or label "price at time of posting." Keep the "We may earn a commission" disclosure near the module (FTC requirement).</div>
+</div>
+
+<!-- WIRELESS -->
+<h2 class="sec">4 · Wireless Plans</h2>
+<div class="card">
+  <dl class="kv">
+    <dt>Data source</dt><dd><strong>Manual / editorial only.</strong> Carriers do not publish plan APIs, and scraping breaks + violates terms. Research each carrier's site and refresh monthly.</dd>
+    <dt>Affiliate</dt><dd><strong>US Mobile</strong> — own program, ~$30/sign-up (easiest). <strong>Mint, Verizon, AT&T, T-Mobile</strong> via aggregator networks (<strong>FlexOffers / Sovrn / Impact / CJ</strong>). Big-3 approvals are the pickiest. <strong>Visible</strong> is mostly referral-code based.</dd>
+    <dt>Cost</dt><dd>Free (your time).</dd>
+    <dt>SEO</dt><dd>Medium–High. Accuracy + a visible "verified [date]" is the competitive edge.</dd>
+  </dl>
+  <div class="callout"><strong>Recommendation:</strong> Keep one "last verified" date in the UI. Start with US Mobile (direct) + one aggregator network (FlexOffers/Sovrn) to reach the rest. Rank by price honestly; sort control already works off the <code>price</code> field.</div>
+</div>
+
+<!-- INTERNET -->
+<h2 class="sec">5 · Home Internet</h2>
+<div class="card">
+  <dl class="kv">
+    <dt>Data — availability</dt><dd><strong>FCC National Broadband Map / BDC Public Data API</strong> — free, authoritative "who serves this location + technology + advertised speed." Keyed to <em>addresses</em>, so ZIP results are approximate.</dd>
+    <dt>Data — pricing</dt><dd>No free feed. Manual/editorial, or a <strong>commercial data provider</strong> (BroadbandNow / broadbandmap.com), or an aggregator that bundles data + payout.</dd>
+    <dt>Affiliate</dt><dd>Provider programs (Xfinity, Spectrum, AT&T, Verizon, T-Mobile Home) via <strong>CJ / Impact / FlexOffers</strong>, or <strong>broadband lead-gen networks/aggregators</strong> that pay per lead/install. Highest payout-per-conversion on the site.</dd>
+    <dt>SEO</dt><dd><strong>Very High difficulty.</strong> Dominated by entrenched players (Allconnect, HighSpeedInternet, BroadbandNow). A single generic page won't rank.</dd>
+  </dl>
+  <div class="callout warn"><strong>Only works with scale.</strong> The winning play is <strong>programmatic local pages</strong> ("Internet providers in [City], [ZIP]"), each populated from the free FCC API — that's how incumbents win. Treat as a Phase-2 investment requiring domain authority; prioritize eSIM/Deals first.</div>
+</div>
+
+<!-- VPN -->
+<h2 class="sec">6 · VPNs</h2>
+<div class="card">
+  <dl class="kv">
+    <dt>Data source</dt><dd><strong>Editorial</strong> — ratings/features are your tested judgment; no catalog API exists. The <em>automatable</em> part is live <strong>prices + coupon codes</strong> via affiliate-network deep-link/deals APIs (Impact, or tools like wecantrack).</dd>
+    <dt>Affiliate</dt><dd>NordVPN & Surfshark (Nord Security), ExpressVPN, Proton VPN — via <strong>Impact / CJ / PartnerStack / Awin</strong>. <strong>Payouts among the highest in all affiliate marketing</strong> (often 40–100% of first payment).</dd>
+    <dt>Cost</dt><dd>Free.</dd>
+    <dt>SEO</dt><dd><strong>Very High difficulty</strong> and heavily spam-policed by Google. Needs genuine testing + strong E-E-A-T.</dd>
+  </dl>
+  <div class="callout ok"><strong>Recommendation:</strong> Monetize now (join programs, add links, define a scoring method), but don't fight for "best VPN 2026" head-on. Win VPN clicks from <strong>adjacent travel content</strong> ("VPN on public Wi-Fi abroad") that leverages your eSIM/travel authority. Automate prices/coupons via Impact later; ratings stay manual.</div>
+</div>
+
+<!-- CODE PATTERN -->
+<h2 class="sec">7 · Turning every demo button into a real affiliate link</h2>
+<div class="card">
+  <p>Every widget in the mockup uses a placeholder button (<code>onclick="toast('… demo …')"</code>). The universal change is: add a <code>link</code> field to each data row, and swap the button for an anchor with the correct <code>rel</code>.</p>
+  <pre><code>&lt;!-- BEFORE (demo) --&gt;
+&lt;button class="btn deal block sm"
+  onclick="toast('Redirecting to X (demo affiliate link)')"&gt;View deal&lt;/button&gt;
+
+&lt;!-- AFTER (real affiliate referral) --&gt;
+&lt;a class="btn deal block sm" href="${row.link}"
+   target="_blank" rel="sponsored nofollow noopener"&gt;View deal&lt;/a&gt;</code></pre>
+  <div class="callout warn"><code>rel="sponsored nofollow noopener"</code> is <strong>required</strong> on all affiliate links (Google policy + FTC). Apply to: Deals "View deal", eSIM "Get eSIM", Plans "Get plan", Internet "Check availability", VPN "Get deal", and coupon buttons.</div>
+  <p style="margin:0"><strong>Data arrays to add <code>link</code> to:</strong> <span class="tag">DEALS</span><span class="tag">ESIMS</span><span class="tag">PLANS</span><span class="tag">PROVIDERS</span><span class="tag">VPNS</span><span class="tag">COUPONS</span> — all defined at the top of the <code>&lt;script&gt;</code> block in <code>index.html</code>.</p>
+</div>
+
+<!-- ARCHITECTURE -->
+<h2 class="sec">8 · Standard backend pattern (for any API/feed section)</h2>
+<div class="card">
+  <p>The same shape works for Airalo, Best Buy, Walmart, FCC, and VPN price feeds:</p>
+  <p><span class="num">1</span><strong>Credentials on the backend only</strong> — never ship API keys to the browser.</p>
+  <p><span class="num">2</span><strong>Scheduled sync (cron / serverless)</strong> — fetch + refresh token on the provider's cadence (respect rate limits).</p>
+  <p><span class="num">3</span><strong>Normalize</strong> every provider into one internal schema (matching the widget's existing array shape).</p>
+  <p><span class="num">4</span><strong>Cache</strong> to DB or JSON with a <code>lastSynced</code> timestamp.</p>
+  <p><span class="num">5</span><strong>Expose one endpoint</strong> (e.g. <code>/api/esims</code>) the frontend <code>fetch()</code>es in place of the static array.</p>
+  <p><span class="num">6</span><strong>Attach affiliate links</strong> + show freshness. Log anything you cap/drop so "updated" never overstates coverage.</p>
+</div>
+
+<!-- ROLLOUT -->
+<h2 class="sec">9 · Recommended rollout order</h2>
+<div class="card">
+  <p><span class="num">1</span><strong>eSIMs</strong> — Airalo API + affiliate. Best effort-to-reward; only clean public API. <em>Do first.</em></p>
+  <p><span class="num">2</span><strong>Deals</strong> — Amazon Associates (manual) now; Best Buy API as your first automation.</p>
+  <p><span class="num">3</span><strong>Wireless Plans</strong> — manual data + US Mobile/FlexOffers links. Low build cost.</p>
+  <p><span class="num">4</span><strong>VPNs</strong> — monetize + drive from travel content; automate prices later.</p>
+  <p><span class="num">5</span><strong>Home Internet</strong> — Phase 2: FCC-powered programmatic local pages once authority is built. Highest payout, highest difficulty.</p>
+  <div class="callout"><strong>Cross-cutting:</strong> keep the affiliate disclosure on every monetized module; add a "last updated/verified" label to every data table; build the backend once (Section 8) and reuse it per section.</div>
+</div>
+
+<!-- SOURCES -->
+<h2 class="sec">10 · Key links</h2>
+<div class="card" style="font-size:13.5px">
+  <p><strong>eSIM:</strong> Airalo API docs <code>developers.partners.airalo.com</code> · Airalo partners <code>partners.airalo.com</code> · Holafly <code>partners.holafly.com/distribution-partners</code> · Saily <code>saily.com/affiliate</code> · Nomad <code>nomadesim.com/enterprise/distribution-partner</code></p>
+  <p><strong>Deals:</strong> Amazon Associates <code>affiliate-program.amazon.com</code> · Amazon Creators API <code>affiliate-program.amazon.com/creatorsapi/docs</code> · Best Buy Dev API <code>developer.bestbuy.com</code> · Walmart <code>walmart.io</code> · Best Buy/Walmart/Target affiliate <code>impact.com</code></p>
+  <p><strong>Wireless:</strong> US Mobile <code>usmobile.com/affiliate</code> · FlexOffers <code>flexoffers.com</code> · Sovrn Commerce</p>
+  <p><strong>Internet:</strong> FCC Broadband Data <code>fcc.gov/BroadbandData</code> · FCC map <code>broadbandmap.fcc.gov</code> · BDC Public Data API spec (PDF on fcc.gov)</p>
+  <p><strong>VPN:</strong> NordVPN / Surfshark / ExpressVPN / Proton affiliate pages · networks: Impact, CJ, PartnerStack, Awin</p>
+</div>
+
+<div class="footer">
+  GadgetsNow US — Data & Monetization Integration Reference · Aug 2026 · Internal handoff document.<br>
+  All commercial terms (commissions, API access, eligibility) must be confirmed with each provider at signup — they change frequently.
+</div>
+
+</div>
+</body>
+</html>
